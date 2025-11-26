@@ -1,15 +1,14 @@
 import { Command } from "commander";
-import { discoverTools, ApiTool } from "../lib/tools.js";
+import { getToolDefinitions } from "../tools/index.js";
 
 export function registerToolsCommand(program: Command) {
   program
     .command("tools")
     .description("List all available API tools")
     .action(async () => {
-      const tools = await discoverTools();
+      const tools = await getToolDefinitions();
       if (tools.length === 0) {
-        console.log("No tools found. Tools should be organized as:");
-        console.log("tools/workspace/collection/request.js\n");
+        console.log("No tools found.");
         return;
       }
 
@@ -27,7 +26,7 @@ export function registerToolsCommand(program: Command) {
 
         acc[workspace][collection].push(tool);
         return acc;
-      }, {} as Record<string, Record<string, ApiTool[]>>);
+      }, {} as Record<string, Record<string, any[]>>);
 
       // Print tools in a hierarchical structure
       for (const [workspace, collections] of Object.entries(groupedTools)) {
@@ -35,25 +34,27 @@ export function registerToolsCommand(program: Command) {
         for (const [collection, tools] of Object.entries(collections)) {
           console.log(`  Collection: ${collection}`);
           tools.forEach(
-            ({
-              definition: {
-                function: { name, description, parameters },
-              },
-            }) => {
+            ({ name, description, inputSchema }) => {
               console.log(`    ${name}`);
               console.log(
                 `      Description: ${description || "No description provided"}`
               );
-              if (parameters?.properties) {
-                console.log("      Parameters:");
-                Object.entries(parameters.properties).forEach(
-                  ([name, details]: [string, any]) => {
-                    console.log(
-                      `        - ${name}: ${details.description || "No description"
-                      }`
-                    );
-                  }
-                );
+              // Handle Zod schema or JSON schema
+              if (inputSchema) {
+                // For now, just say parameters are available, as printing Zod schema is complex
+                // If it's a JSON schema (legacy), we can print it
+                if (inputSchema.properties) {
+                  console.log("      Parameters:");
+                  Object.entries(inputSchema.properties).forEach(
+                    ([name, details]: [string, any]) => {
+                      console.log(
+                        `        - ${name}: ${details.description || "No description"}`
+                      );
+                    }
+                  );
+                } else {
+                  console.log("      Parameters: (Zod Schema)");
+                }
               }
               console.log("");
             }

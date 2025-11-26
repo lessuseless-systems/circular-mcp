@@ -3,24 +3,33 @@
   "version": "1.0.8",
   "description": "A simple circular protocol MCP server with packaged tools",
   "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "bin": {
+    "circular-mcp": "./dist/cli.js"
+  },
+  "files": [
+    "dist",
+    "README.md"
+  ],
   "type": "module",
   "scripts": {
     "build": "rimraf dist && tsc",
-    "start": "node dist/index.js",
-    "dev": "tsx src/index.ts",
-    "list-tools": "tsx src/index.ts tools",
+    "start": "node dist/cli.js",
+    "dev": "tsx src/cli.ts",
+    "list-tools": "tsx src/cli.ts tools",
     "postman": "tsx src/commands/open-postman.ts",
-    "inspector": "npx @modelcontextprotocol/inspector tsx src/index.ts"
+    "inspector": "npx @modelcontextprotocol/inspector tsx src/cli.ts"
   },
   "dependencies": {
     "@modelcontextprotocol/sdk": "^1.17.0",
     "commander": "^13.1.0",
     "dotenv": "^16.4.7",
     "express": "^5.1.0",
-    "open": "^9.1.0"
+    "open": "^9.1.0",
+    "zod": "^4.1.13"
   },
   "engines": {
-    "node": ">=20n.0.0"
+    "node": ">=20.0.0"
   },
   "author": "Ashley Barr",
   "license": "MIT",

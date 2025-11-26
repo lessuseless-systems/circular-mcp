@@ -1,9 +1,10 @@
-/**
- * Function to get the list of blockchains from the Circular Protocol API.
- *
- * @returns {Promise<Object>} - The response from the API containing the list of blockchains.
- */
-const executeFunction = async () => {
+import { z } from "zod";
+
+export const toolName = "get_blockchains";
+export const toolDescription = "Get the list of blockchains from the Circular Protocol API.";
+export const toolParameters = {};
+
+export const execute = async () => {
   const url = 'https://nag.circularlabs.io/NAG.php?cep=Circular_GetBlockchains_';
   const timestamp = ''; // will be provided by the user
   try {
@@ -27,33 +28,24 @@ const executeFunction = async () => {
 
     // Parse and return the response data
     const data = await response.json();
-    return data;
+    return {
+      content: [
+        {
+          type: "text",
+          text: JSON.stringify(data, null, 2)
+        }
+      ]
+    };
   } catch (error) {
     console.error('Error getting blockchains:', error);
     return {
-      error: `An error occurred while getting blockchains: ${error instanceof Error ? error.message : JSON.stringify(error)}`
+      content: [
+        {
+          type: "text",
+          text: `Error: ${error instanceof Error ? error.message : JSON.stringify(error)}`
+        }
+      ],
+      isError: true
     };
   }
 };
-
-/**
- * Tool configuration for getting blockchains from the Circular Protocol API.
- * @type {Object}
- */
-const apiTool = {
-  function: executeFunction,
-  definition: {
-    type: 'function',
-    function: {
-      name: 'get_blockchains',
-      description: 'Get the list of blockchains from the Circular Protocol API.',
-      parameters: {
-        type: 'object',
-        properties: {},
-        required: []
-      }
-    }
-  }
-};
-
-export { apiTool };
