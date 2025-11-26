@@ -46,6 +46,33 @@ const apiKey = process.env.ACME_API_KEY;
 
 **Caveat:** This may not be correct for every API. The generation logic is relatively simple - for each workspace, we create an environment variable with the same name as the workspace slug, and then use that environment variable in each tool file that belongs to that workspace. If this isn't the right behavior for your chosen API, no problem! You can manually update anything in the `.env` file or tool files to accurately reflect the API's method of authentication.
 
+## 🔍 Debug with MCP Inspector
+
+The [MCP Inspector](https://github.com/modelcontextprotocol/inspector) is a visual debugging tool that helps you test your MCP server before integrating it with clients. It provides a user-friendly interface to:
+
+- List all available tools
+- Test tool invocations with custom arguments
+- View JSON-RPC messages between client and server
+- Debug server responses
+
+**To launch the inspector with your server:**
+
+```sh
+npm run inspector
+```
+
+This will start both the inspector UI and your MCP server. The inspector will automatically open in your browser (typically at `http://localhost:5173` or `http://localhost:6274`).
+
+**Using the Inspector:**
+1. Once the UI opens, you'll see all available tools from your server
+2. Select a tool to view its parameters
+3. Fill in the required arguments
+4. Click "Run" to test the tool
+5. View the response and any errors in the output panel
+6. Check the Logs tab to see the JSON-RPC messages
+
+This is a great way to verify your server works correctly before connecting it to Claude or other MCP clients!
+
 ## 🌐 Test the MCP Server with Postman
 
 The MCP Server (`mcpServer.js`) exposes your automated API tools to MCP-compatible clients, such as Claude Desktop or the Postman Desktop Application. We recommend that you test the server with Postman first and then move on to using it with an LLM.
